@@ -53,7 +53,10 @@ export const getRemainderPercent = phases =>
     return phase.batch_size ? accu - phase.batch_size : accu;
   }, 100);
 
-export const validatePhases = (phases, deploymentDeviceCount) => {
+export const validatePhases = (phases, deploymentDeviceCount, isDynamic) => {
+  if (isDynamic && deploymentDeviceCount === 0) {
+    return true;
+  }
   if (!phases?.length) {
     return true;
   }

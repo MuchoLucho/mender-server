@@ -235,7 +235,7 @@ export const CreateDeployment = props => {
   const disabled =
     isCreating.current ||
     !(deploymentSettings.release && (deploymentSettings.deploymentDeviceCount || !!deploymentSettings.filter || deploymentSettings.group)) ||
-    !validatePhases(phases, deploymentSettings.deploymentDeviceCount);
+    !validatePhases(phases, deploymentSettings.deploymentDeviceCount, !!deploymentSettings.filter);
 
   const sharedProps = {
     ...props,
